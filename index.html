@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaron Renner — Career Portfolio</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #111113; --card: #1c1c1e; --card2: #242426; --border: #2a2a2e;
+  --text: #f0f0f5; --muted: #8e8e93; --dim: #636366; --accent: #2997ff;
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a;
+  --teal: #5ac8fa; --purple: #bf5af2; --yellow: #ffd60a;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+/* ── Site tab bar ── */
+#site-tabs {
+  position: sticky; top: 0; z-index: 9999;
+  background: rgba(17,17,19,.97); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px; display: flex; align-items: center;
+  width: 100%; height: 49px;
+}
+.site-tab {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 14px 22px; font-size: 13px; font-weight: 600;
+  text-decoration: none; border-bottom: 2px solid transparent;
+  color: var(--muted); transition: color .15s, border-color .15s;
+  font-family: inherit; white-space: nowrap; cursor: pointer;
+  background: none; border-top: none; border-left: none; border-right: none;
+  height: 100%;
+}
+.site-tab:hover { color: var(--text); }
+.site-tab.active { color: var(--text); border-bottom: 2px solid var(--accent); }
+.tab-resume-btn { margin-left: auto; border-left: 1px solid var(--border); padding-left: 24px; }
+
+/* ── Panels ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── Scroll offset for sticky headers ── */
+#panel-skills [id], #panel-impl [id] {
+  scroll-margin-top: 101px;
+}
+#panel-cv [id] {
+  scroll-margin-top: 57px;
+}
+
+/* ── Inner sticky navs sit below site tab bar ── */
+.tab-panel .sticky-nav {
+  top: 49px !important;
+}
+
+/* ── SKILLS ASSESSMENT ── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+ --bg: #111113;
+ --card: #1c1c1e;
+ --card2: #242426;
+ --border: #2a2a2e;
+ --text: #f0f0f5;
+ --muted: #8e8e93;
+ --dim: #636366;
+ --accent: #2997ff;
+ --green: #30d158;
+ --orange: #ff9f0a;
+ --red: #ff453a;
+ --teal: #5ac8fa;
+ --purple: #bf5af2;
+ --yellow: #ffd60a;
+}
+
+html { scroll-behavior: smooth; }
+body {
+ background: var(--bg);
+ color: var(--text);
+ font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+ line-height: 1.6;
+ padding-bottom: 80px;
+}
+
+/* ── Header ── */
+.hero {
+ background: linear-gradient(160deg, #0a1628 0%, #111113 55%);
+ border-bottom: 1px solid var(--border);
+ padding: 56px 40px 48px;
+ text-align: center;
+}
+.hero h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: -.5px; }
+.hero .role { font-size: 1.05rem; color: var(--accent); font-weight: 600; margin-top: 6px; }
+.hero .sub { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+.hero-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.hero-chip {
+ padding: 5px 14px; border-radius: 20px; font-size: .8rem; font-weight: 600;
+ border: 1px solid var(--border); color: var(--muted); background: var(--card);
+}
+
+/* ── Nav ── */
+.sticky-nav {
+ position: sticky; top: 0; z-index: 50;
+ background: rgba(17,17,19,.92); backdrop-filter: blur(12px);
+ border-bottom: 1px solid var(--border);
+ padding: 10px 40px; display: flex; gap: 6px; flex-wrap: wrap;
+}
+.nav-link {
+ font-size: .78rem; font-weight: 600; color: var(--muted);
+ text-decoration: none; padding: 4px 12px; border-radius: 20px;
+ transition: all .15s;
+}
+.nav-link:hover { color: var(--text); background: var(--card2); }
+
+/* ── Layout ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.section { padding: 48px 0 8px; }
+.section-header {
+ display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+}
+.section-icon {
+ width: 36px; height: 36px; border-radius: 10px; display: flex;
+ align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.section-title { font-size: 1.35rem; font-weight: 700; }
+.section-sub { font-size: .85rem; color: var(--muted); margin-top: 2px; }
+
+/* ── Skill grid ── */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+.skill-card {
+ background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+ padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;
+ transition: border-color .15s;
+}
+.skill-card:hover { border-color: #3a3a3c; }
+
+.skill-name { font-size: 1rem; font-weight: 700; }
+.skill-desc { font-size: .83rem; color: #c7c7cc; line-height: 1.55; }
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+ font-size: .72rem; font-weight: 600; padding: 3px 9px;
+ border-radius: 6px; white-space: nowrap;
+}
+.tag-tool { background: #0a2240; color: var(--accent); }
+.tag-hw { background: #0d2e1b; color: var(--green); }
+.tag-sw { background: #2e1e04; color: var(--orange); }
+.tag-proto{ background: #2a1a3a; color: var(--purple); }
+.tag-std { background: #1a2e2e; color: var(--teal); }
+
+.skill-impl {
+ background: var(--card2); border-radius: 8px; padding: 10px 12px;
+ font-size: .78rem; color: var(--muted); line-height: 1.55;
+}
+.skill-impl strong { color: var(--text); }
+
+.divider {
+ height: 1px; background: var(--border); margin: 0; border: none;
+}
+
+/* ── Proficiency bar ── */
+.prof-row { display: flex; align-items: center; gap: 10px; }
+.prof-label { font-size: .72rem; color: var(--dim); width: 90px; flex-shrink: 0; }
+.prof-bar { flex: 1; height: 5px; background: #2a2a2e; border-radius: 3px; overflow: hidden; }
+.prof-fill { height: 100%; border-radius: 3px; }
+
+/* ── Summary table ── */
+.summary-table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: 16px; }
+.summary-table th {
+ text-align: left; padding: 10px 14px; font-size: .72rem; font-weight: 700;
+ text-transform: uppercase; letter-spacing: .5px; color: var(--dim);
+ background: #161618; border-bottom: 1px solid var(--border);
+}
+.summary-table td { padding: 10px 14px; border-bottom: 1px solid #1e1e20; vertical-align: top; }
+.summary-table tr:last-child td { border-bottom: none; }
+.summary-table tr:hover td { background: var(--card2); }
+.summary-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+
+/* ── Color accents per section ── */
+.c-audio { background: #1a2e2e; color: var(--teal); }
+.c-bt { background: #2a1a3a; color: var(--purple); }
+.c-hw { background: #0d2e1b; color: var(--green); }
+.c-sw { background: #2e1e04; color: var(--orange); }
+.c-method { background: #0a2240; color: var(--accent); }
+.c-bug { background: #2e0d0d; color: var(--red); }
+.c-collab { background: #2a2800; color: var(--yellow); }
+
+
+/* ── IMPLEMENTATION SUMMARY ── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #111113; --card: #1c1c1e; --card2: #232325; --border: #2a2a2e;
+  --text: #f0f0f5; --muted: #8e8e93; --dim: #636366; --accent: #2997ff;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  line-height: 1.65; padding-bottom: 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  background: linear-gradient(155deg, #0a1628 0%, #111113 60%);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 40px 52px; text-align: center;
+}
+.hero h1 {
+  font-size: 2.5rem; font-weight: 700; letter-spacing: -.5px;
+  background: linear-gradient(135deg, #f0f0f5 0%, #8e8e93 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-name { font-size: 1.05rem; color: var(--accent); font-weight: 600; margin-top: 6px; }
+.hero-role { font-size: .9rem; color: var(--muted); margin-top: 4px; }
+.hero-sub  { font-size: .82rem; color: var(--dim); margin-top: 12px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+.stat-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.stat-pill {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 20px; text-align: center; min-width: 110px;
+}
+.stat-n  { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.stat-l  { font-size: .72rem; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: .4px; }
+
+/* ── Sticky nav ── */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(17,17,19,.93); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 32px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.nav-label { font-size: .72rem; color: var(--dim); margin-right: 4px; }
+.nav-link {
+  font-size: .78rem; font-weight: 600; color: var(--muted); text-decoration: none;
+  padding: 4px 12px; border-radius: 20px; transition: all .15s;
+  border: 1px solid transparent;
+}
+.nav-link:hover { color: var(--text); background: var(--card2); border-color: var(--border); }
+
+/* ── Layout ── */
+.container { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+
+.sec { padding: 52px 0 12px; }
+.sec-header {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0; margin-top: 2px;
+}
+.sec-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -.2px; }
+.sec-sub   { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+/* ── Impl cards ── */
+.impl-grid {
+  display: flex; flex-direction: column; gap: 0;
+}
+
+.impl-card {
+  display: grid; grid-template-columns: 220px 1fr; gap: 20px;
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+.impl-card:last-child { border-bottom: none; }
+.impl-card:hover { background: transparent; }
+
+.impl-skill-name {
+  font-size: .88rem; font-weight: 700; color: var(--text);
+  line-height: 1.4; padding-top: 1px;
+}
+
+.impl-text {
+  font-size: .87rem; color: #c7c7cc; line-height: 1.7;
+}
+
+/* Highlight numbers and key terms */
+.impl-text strong { color: var(--text); font-weight: 600; }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--border); border: none; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center; padding: 48px 32px 24px;
+  font-size: .8rem; color: var(--dim); border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+
+/* Print styles */
+@media print {
+  body { background: #fff; color: #000; }
+  .sticky-nav, .hero { display: none; }
+  .impl-card { break-inside: avoid; }
+  .impl-text { color: #333; }
+  .impl-skill-name { color: #000; }
+  .sec-title { color: #000 !important; }
+}
+
+@media (max-width: 640px) {
+  .impl-card { grid-template-columns: 1fr; gap: 6px; }
+  .hero h1 { font-size: 1.8rem; }
+}
+
+
+/* ── CV / RESUME (scoped to .tab-cv — nothing bleeds) ── */
+
+.tab-cv, .tab-cv *, .tab-cv *::before, .tab-cv *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.tab-cv {
+      font-family: 'Helvetica Neue', Arial, Helvetica, sans-serif;
+      font-size: 10pt; line-height: 1.5; color: #1a1a1a; background: #ffffff;
+    }
+.tab-cv .page { max-width: 780px; margin: 0 auto; padding: 48px 56px; }
+.tab-cv a { color: #1a1a1a; text-decoration: underline; }
+
+.tab-cv .header { margin-bottom: 18px; }
+.tab-cv .name-row { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.tab-cv .color-squares { display: flex; flex-direction: row; gap: 3px; flex-shrink: 0; }
+.tab-cv .sq-orange { width: 22px; height: 22px; background-color: #E8732A; }
+.tab-cv .sq-red { width: 22px; height: 22px; background-color: #C0392B; }
+.tab-cv .name {
+      font-size: 26pt; font-weight: 800; letter-spacing: -0.01em;
+      color: #111111; line-height: 1.05;
+    }
+.tab-cv .contact-line { font-size: 8.5pt; color: #555555; margin-top: 4px; margin-left: 2px; }
+.tab-cv .contact-line a { color: #333333; text-decoration: underline; }
+.tab-cv .contact-sep { margin: 0 5px; color: #aaaaaa; }
+
+.tab-cv .section-header {
+      font-size: 13pt; font-weight: 700; color: #111111;
+      margin-top: 18px; margin-bottom: 6px;
+    }
+
+.tab-cv .job { margin-bottom: 14px; }
+.tab-cv .company-name {
+      font-size: 9pt; font-weight: 700; text-transform: uppercase;
+      color: #111111; letter-spacing: 0.03em; margin-bottom: 0;
+    }
+.tab-cv .role-line {
+      font-size: 9pt; font-weight: 700; text-transform: uppercase;
+      color: #111111; margin-bottom: 5px;
+    }
+.tab-cv .bullets { list-style: none; padding-left: 0; }
+.tab-cv .bullets li {
+      display: flex; gap: 8px; font-size: 9.8pt;
+      line-height: 1.52; margin-bottom: 5px; color: #1a1a1a;
+    }
+.tab-cv .bullets li::before {
+      content: "•"; color: #1a1a1a; font-size: 10pt; line-height: 1.52; flex-shrink: 0;
+    }
+
+.tab-cv .skills-list { list-style: none; padding-left: 0; }
+.tab-cv .skills-list li {
+      display: block; font-size: 9.8pt; line-height: 1.52; margin-bottom: 8px;
+    }
+.tab-cv .skill-cat {
+      display: block; font-weight: 700; color: #111111; margin-bottom: 1px;
+    }
+.tab-cv .skill-items { display: flex; gap: 7px; }
+.tab-cv .skill-items::before {
+      content: "•"; color: #1a1a1a; flex-shrink: 0; font-size: 10pt; line-height: 1.52;
+    }
+
+.tab-cv .edu-list { list-style: none; padding-left: 0; }
+.tab-cv .edu-list li {
+      display: flex; gap: 8px; font-size: 9.8pt; line-height: 1.52; margin-bottom: 4px;
+    }
+.tab-cv .edu-list li::before {
+      content: "•"; color: #1a1a1a; font-size: 10pt; line-height: 1.52; flex-shrink: 0;
+    }
+
+    @media print {
+.tab-cv { font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.tab-cv .page { max-width: 100%; padding: 0.5in 0.7in; }
+.tab-cv .name { font-size: 22pt; }
+.tab-cv a { color: #1a1a1a !important; }
+.tab-cv .section-header { margin-top: 13px; margin-bottom: 4px; }
+.tab-cv .job { margin-bottom: 10px; }
+.tab-cv .bullets li, .tab-cv .skills-list li, .tab-cv .edu-list li { font-size: 8.8pt; margin-bottom: 3px; }
+.tab-cv .sq-orange, .tab-cv .sq-red { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  
+
+/* CV container */
+.tab-cv {
+  background: #ffffff;
+  min-height: calc(100vh - 49px);
+  padding-bottom: 40px;
+}
+</style>
+</head>
+<body>
+
+<div id="site-tabs">
+  <button class="site-tab active" data-tab="skills">📊 Skills Assessment</button>
+  <button class="site-tab" data-tab="impl">📋 Implementation Summary</button>
+  <button class="site-tab tab-resume-btn" data-tab="cv">Resume</button>
+</div>
+
+<div class="tab-panel active" id="panel-skills">
+<div class="hero">
+ <h1>Skills Assessment — Audio &amp; Quality Engineering</h1>
+ <div class="role">SQA Audio Engineer — Consumer Electronics — Apple</div>
+ <div class="sub">Aaron Renner &nbsp;·&nbsp; riznenna@yahoo.com &nbsp;·&nbsp; 1 (310) 740-6760 &nbsp;·&nbsp; Los Angeles, CA</div>
+ <div class="hero-chips">
+ <span class="hero-chip">102 Radars Filed</span>
+ <span class="hero-chip">635 Test Cases Executed</span>
+ <span class="hero-chip">85 Test Cycles</span>
+ <span class="hero-chip">3 Product Lines (2 released, 1 in development)</span>
+ <span class="hero-chip">5 Platforms</span>
+ </div>
+</div>
+
+<nav class="sticky-nav">
+ <a class="nav-link" href="#skills-audio">Audio Engineering</a>
+ <a class="nav-link" href="#skills-bt">Bluetooth &amp; Protocols</a>
+ <a class="nav-link" href="#skills-hw">Hardware &amp; Equipment</a>
+ <a class="nav-link" href="#skills-sw">Software &amp; Tools</a>
+ <a class="nav-link" href="#skills-method">Test Methodology</a>
+ <a class="nav-link" href="#skills-bug">Defect Management</a>
+ <a class="nav-link" href="#skills-collab">Cross-Team Collaboration</a>
+ <a class="nav-link" href="#skills-summary">Full Skill Matrix</a>
+</nav>
+
+<div class="container">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 1. AUDIO ENGINEERING -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-audio">
+ <div class="section-header">
+ <div class="section-icon c-audio">🎧</div>
+ <div>
+ <div class="section-title">Audio Engineering &amp; Measurement</div>
+ <div class="section-sub">Objective and subjective evaluation of consumer audio products</div>
+ </div>
+ </div>
+ <div class="skill-grid">
+
+ <div class="skill-card">
+ <div class="skill-name">Objective Audio Measurement — APx</div>
+ <div class="skill-desc">Executed objective audio measurements using Audio Precision APx analyzers for loudness compliance, FFT spectrum comparison, and glitch detection across A2DP and HFP signal chains.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">APx Analyzer</span>
+ <span class="tag tag-std">EN50332</span>
+ <span class="tag tag-std">FFT</span>
+ <span class="tag tag-sw">test management system</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Ran compliance/safety loudness tests (EN50332-1 &amp; EN50332-2) for Beats Beats Studio Pro and Beats Wireless Headphones product lines. Conducted FFT spectrum comparisons between firmware builds for both uplink and downlink HFP paths. Used glitch detection to validate A2DP stream integrity across iOS, macOS, and Android sources.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Subjective Audio Evaluation</div>
+ <div class="skill-desc">Performed perceptual listening evaluations for music playback quality, HFP call quality (DL &amp; UL), transparency mode quality, and ANC performance in real-world environments.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">Beats Studio Pro</span><span class="tag tag-hw">Beats Wireless Headphones</span><span class="tag tag-hw">AirPods Max</span>
+ <span class="tag tag-hw">iPhone</span><span class="tag tag-hw">Mac</span><span class="tag tag-hw">Pixel 9</span>
+ <span class="tag tag-sw">Radar</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Conducted subjective A2DP music quality, podcast playback, and HFP downlink/uplink evaluations across all three Beats/AirPods product lines. Evaluated left/right stereo balance, EQ consistency, and fade-in/out quality. Filed radars when perceptual quality fell outside acceptable parameters.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">ANC &amp; Listening Mode Validation</div>
+ <div class="skill-desc">Validated Active Noise Cancellation, Adaptive ANC, Transparency, and Bypass listening modes under quiet, loud, wind, and real-world noisy environments. Identified and documented ANC imbalance and LM transition artifacts.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">AirPods Max</span><span class="tag tag-hw">Beats Wireless Headphones</span>
+ <span class="tag tag-std">ANC Field Study</span>
+ <span class="tag tag-sw">Radar</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Ran ANC field study tests (vacuum, garbage disposal, driving with windows open, food blender). Validated Adaptive ANC quiet-to-loud and loud-to-quiet transitions. Filed 6+ radars for ANC L/R imbalance, delayed LM transitions, and occlusion artifacts on Beats Wireless Headphones and AirPods Max. Executed 15-case Adaptive ANC suite covering FaceTime, Siri, A2DP, and HFP transitions.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Spatial Audio / Spatialized Stereo</div>
+ <div class="skill-desc">Validated Head Tracked and Fixed Spatialized Stereo modes during music playback, incoming calls, and video. Tested 180° head rotation tracking accuracy at specific frequencies.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">AirPods Max</span><span class="tag tag-hw">Beats Wireless Headphones</span>
+ <span class="tag tag-hw">iPhone</span>
+ <span class="tag tag-sw">iOS Audio</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed Spatialized Stereo test suites across 4 firmware milestones (Beats Studio Pro test pass, Beats Wireless Headphones test pass 3, release candidate, release candidate 2). Validated Head Tracked position during A2DP, Fixed Mode during calls. Filed a defect for Spatial Audio unavailability during A2DP streaming and tracked resolution to close.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Hearing Health (HAE) Compliance</div>
+ <div class="skill-desc">Validated headphone audio exposure levels against Apple's Hearing Health (HAE) framework across iOS and WatchOS source devices.</div>
+ <div class="skill-tags">
+ <span class="tag tag-std">HAE</span>
+ <span class="tag tag-hw">iOS</span><span class="tag tag-hw">WatchOS</span>
+ <span class="tag tag-sw">APx</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed Headphone Audio Levels (HAE) test cases for Beats Studio Pro, Beats Wireless Headphones, and AirPods Max on both iOS and WatchOS sources across multiple test cycles. Validated that DUT audio exposure reporting met Apple internal standards.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Wired &amp; USB-C Audio Testing</div>
+ <div class="skill-desc">Validated wired AUX and USB-C audio paths including lossless playback quality, loudness compliance, and seamless switching between wired and wireless modes.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">Beats Studio Pro</span><span class="tag tag-hw">Beats Wireless Headphones</span>
+ <span class="tag tag-hw">MacOS</span><span class="tag tag-hw">iOS</span>
+ <span class="tag tag-sw">APx</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Ran AUX audio EN50332 compliance and SPCV (EN50332-2) tests using APx. Validated USBC lossless audio playback quality on iOS. Executed unified audio switch tests between BT and USB while streaming.</div>
+ </div>
+
+ </div>
+</section>
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 2. BLUETOOTH & PROTOCOLS -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-bt">
+ <div class="section-header">
+ <div class="section-icon c-bt">📡</div>
+ <div>
+ <div class="section-title">Bluetooth Audio &amp; Protocol Testing</div>
+ <div class="section-sub">A2DP, HFP, AVRCP, BTLE, and multi-device routing validation</div>
+ </div>
+ </div>
+ <div class="skill-grid">
+
+ <div class="skill-card">
+ <div class="skill-name">A2DP Profile Testing</div>
+ <div class="skill-desc">Validated Advanced Audio Distribution Profile across iOS, macOS, Android, and WatchOS sources — including codec validation, glitch detection, stereo balance, volume curves, and stream transitions.</div>
+ <div class="skill-tags">
+ <span class="tag tag-proto">A2DP</span>
+ <span class="tag tag-proto">AVRCP</span>
+ <span class="tag tag-hw">iOS</span><span class="tag tag-hw">macOS</span><span class="tag tag-hw">Android</span><span class="tag tag-hw">WatchOS</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed 12-case Cross Body Experiential A2DP suites across 6 test cycles, testing audio quality in all four pocket positions and phone-hand transitions at up to 2m distance. Validated codec switching, EN50332 loudness, and left/right stereo output. Ran AVRCP next/previous track and play/pause controls.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">HFP Call Quality Testing</div>
+ <div class="skill-desc">Validated Hands-Free Profile downlink (DL) and uplink (UL) audio quality across cellular, VOIP, and third-party apps. Tested mute control, volume curves, and DL routing through state transitions.</div>
+ <div class="skill-tags">
+ <span class="tag tag-proto">HFP</span>
+ <span class="tag tag-hw">iOS Cellular</span><span class="tag tag-hw">macOS</span><span class="tag tag-hw">Android</span>
+ <span class="tag tag-sw">Webex</span><span class="tag tag-sw">iMessage</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Ran HFP FFT spectrum comparison for UL and DL paths across builds. Executed experiential HFP running tests (outdoor/indoor) across three listening modes. Tested 10 DL calls with Noise Reduction on macOS Webex. Filed 10+ radars for HFP audio routing failures, garbled audio, and DL quality regressions.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Triangle Mode (Multi-Device Routing)</div>
+ <div class="skill-desc">Tested simultaneous BT connections between DUT, iPhone, and Apple Watch — validating audio routing, state transitions, volume defaults, codec validation, and compliance across all WatchOS audio paths.</div>
+ <div class="skill-tags">
+ <span class="tag tag-proto">BT Multi-Device</span>
+ <span class="tag tag-hw">Apple Watch</span><span class="tag tag-hw">iPhone</span>
+ <span class="tag tag-proto">A2DP</span><span class="tag tag-proto">HFP</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed full Triangle Mode suites (16 cases) across 7 test cycles covering Idle↔A2DP, Idle↔HFP state transitions, incoming/outgoing calls via Watch, A2DP music quality, HFP DL/UL, EN50332 loudness, codec validation, and WiFi/BT coexistence glitch detection. Filed 5 radars for volume defaults, HFP DL failures, and state transition bugs.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Smart Routing &amp; Multi-Source Management</div>
+ <div class="skill-desc">Validated automatic audio source switching between iPhone, iPad, and Mac across A2DP, HFP incoming/outgoing calls, and video sources.</div>
+ <div class="skill-tags">
+ <span class="tag tag-proto">Smart Routing</span>
+ <span class="tag tag-hw">iPhone</span><span class="tag tag-hw">iPad</span><span class="tag tag-hw">Mac</span>
+ <span class="tag tag-proto">A2DP</span><span class="tag tag-proto">HFP</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed 9-case Smart Routing suite testing iOS↔iPad and iOS↔Mac routing for A2DP, HFP incoming/outgoing calls, and video A2DP. Filed 2 radars for Mac HFP incoming call routing failures persisting across builds.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Wireless Splitter Testing</div>
+ <div class="skill-desc">Validated simultaneous A2DP streaming to multiple Beats devices via Wireless Splitter, including BT + USB-C concurrent streaming scenarios and crash/failure modes.</div>
+ <div class="skill-tags">
+ <span class="tag tag-proto">Wireless Splitter</span>
+ <span class="tag tag-hw">Beats Studio Pro</span><span class="tag tag-hw">AirPods Max</span>
+ <span class="tag tag-hw">iOS</span><span class="tag tag-hw">USB-C</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Filed 3 radars for Wireless Splitter failures including DUT crash during USB-C disconnection and A2DP stream start failure. Investigated and reproduced splitter UI issues. Identified AirPods Max crash during simultaneous BT + USB-C streaming.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">BTLE &amp; Pairing Validation</div>
+ <div class="skill-desc">Validated BT pairing stability, BTLE keep-alive behavior, and connection reliability across firmware builds and source devices.</div>
+ <div class="skill-tags">
+ <span class="tag tag-proto">BTLE</span><span class="tag tag-proto">BT Classic</span>
+ <span class="tag tag-hw">iOS</span><span class="tag tag-hw">Android</span><span class="tag tag-hw">Windows</span>
+ <span class="tag tag-sw">Radar</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Filed radars for BTLE right-cup silent failure (Beats Wireless Headphones), APNS TTR implicit keep-alive timer desync, and DUT connection failures on TideDune firmware. Reproduced and documented pairing instability on Beats Wireless Headphones EVT builds.</div>
+ </div>
+
+ </div>
+</section>
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 3. HARDWARE & EQUIPMENT -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-hw">
+ <div class="section-header">
+ <div class="section-icon c-hw">🔧</div>
+ <div>
+ <div class="section-title">Hardware &amp; Lab Equipment</div>
+ <div class="section-sub">Devices under test, source hardware, and specialized audio lab equipment</div>
+ </div>
+ </div>
+ <div class="skill-grid">
+
+ <div class="skill-card">
+ <div class="skill-name">DUT Hardware — Beats &amp; AirPods</div>
+ <div class="skill-desc">Hands-on testing with three product lines across multiple firmware milestones: pre-production (pre-production, pre-production, pre-production, pre-production, pre-production) and production-fused hardware.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">Beats Studio Pro (Beats Studio Pro)</span>
+ <span class="tag tag-hw">Beats Wireless Headphones</span>
+ <span class="tag tag-hw">AirPods Max (AirPods Max 2)</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Tested Beats Studio Pro across pre-production, pre-production, and production-fused builds across multiple sequential builds. Tested Beats Wireless Headphones across pre-production, pre-production, pre-production, and release candidate builds across multiple sequential builds. Tested AirPods Max on pre-production builds across multiple sequential builds. Managed DUT firmware flashing, logging setup, and hardware identification across all test cycles.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Source Device Management</div>
+ <div class="skill-desc">Configured and operated multiple source devices across Apple ecosystem and third-party platforms as audio sources for DUT testing.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">iPhone (12–16 Pro Max)</span>
+ <span class="tag tag-hw">Mac</span>
+ <span class="tag tag-hw">Apple Watch</span>
+ <span class="tag tag-hw">iPad</span>
+ <span class="tag tag-hw">Google Pixel 9</span>
+ <span class="tag tag-hw">Microsoft Surface</span><span class="tag tag-hw">Windows</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Paired and managed DUT connections across all source platforms simultaneously for multi-device routing tests. Maintained specific OS/SW builds per test requirement (iOS 27, Android 16, Windows 11 Pro). Operated Google Pixel 9 for Android HFP and Google Assistant testing.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">APx Audio Precision Analyzer</div>
+ <div class="skill-desc">Used APx measurement platform to execute standardized audio measurements including compliance loudness tests, FFT spectrum analysis, and SPCV measurements.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">APx Series Analyzer</span>
+ <span class="tag tag-std">EN50332-1</span>
+ <span class="tag tag-std">EN50332-2 (SPCV)</span>
+ <span class="tag tag-std">FFT</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Set up and ran EN50332-1 compliance loudness tests for Beats Studio Pro via AUX and BT paths. Executed EN50332-2 SPCV tests. Used FFT spectrum comparison to baseline and compare audio quality between firmware builds for both A2DP and HFP paths.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Head Acoustics Turntable (HAT)</div>
+ <div class="skill-desc">Configured and used Head Acoustics Turntable for spatial audio head-tracking validation and calibration of audio measurement fixtures.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">HAT Calibration</span>
+ <span class="tag tag-std">Spatial Audio</span>
+ <span class="tag tag-hw">Beats Studio Pro</span><span class="tag tag-hw">Beats Wireless Headphones</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Reviewed HAT calibration procedures with senior team members. Applied calibration to spatial audio 180° rotation tests during A2DP playback of 1kHz sine at -30dB. Maintained calibration documentation for measurement traceability.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">RF Shielded Enclosure (BT/Wireless Isolation)</div>
+ <div class="skill-desc">Set up and operated RF shielded enclosure to create controlled electromagnetic environments for repeatable BT audio measurements, eliminating Wi-Fi and cellular interference.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">RF Shielded Enclosure</span>
+ <span class="tag tag-std">BT Coex Testing</span>
+ <span class="tag tag-hw">Lab Setup</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Configured RF shielded enclosure setup at lab workstation for controlled BT testing environment. Used RF shielded enclosure for repeatable WiFi/BT coexistence glitch detection tests across product lines. Documented setup procedures for team reference.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">DUT Logging &amp; Data Collection</div>
+ <div class="skill-desc">Captured and managed device logs (DUT logs, audio dumps, crash reports) to support bug investigation and provide engineering teams with diagnostic data.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">DUT Logging</span>
+ <span class="tag tag-sw">CLI</span><span class="tag tag-sw">Terminal</span>
+ <span class="tag tag-sw">Audio Dumps</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Collected DUT logs and audio dumps for 20+ filed radars, including ANC imbalance, HFP routing failures, and crash investigations. Used CLI/Terminal for log extraction and file management. Maintained detailed timestamps for log-to-symptom correlation. Coordinated log collection with FW and SW teams for radars requiring diagnostic iteration.</div>
+ </div>
+
+ </div>
+</section>
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 4. SOFTWARE & TOOLS -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-sw">
+ <div class="section-header">
+ <div class="section-icon c-sw">💻</div>
+ <div>
+ <div class="section-title">Software &amp; Tools Proficiency</div>
+ <div class="section-sub">Engineering tools, test management systems, and scripting used in daily workflow</div>
+ </div>
+ </div>
+ <div class="skill-grid">
+
+ <div class="skill-card">
+ <div class="skill-name">Apple Radar (Bug Tracking)</div>
+ <div class="skill-desc">Proficient in filing, triaging, and managing defect reports in Apple's internal Radar system — including originator workflow, state management, and cross-team coordination through diagnosis threads.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">Radar</span>
+ <span class="tag tag-sw">rdar:// links</span>
+ <span class="tag tag-sw">Diagnosis Threads</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Filed 102 defects across three product lines over 5 months. Managed defect lifecycle from full triage-to-resolution lifecycle. Responded to diagnosis requests from FW and SW engineers, provided additional timestamps, log updates, and repro steps. Tracked duplicate chains and escalated regressions to senior staff.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">test management system (Build &amp; Test System)</div>
+ <div class="skill-desc">Used Apple's internal test management system system for automated test scheduling, build associations, and test result tracking integrated with the Radar test management workflow.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">test management system</span>
+ <span class="tag tag-sw">Scheduled Test Cases</span>
+ <span class="tag tag-sw">STC Management</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Managed 635 scheduled test cases (STCs) across 85 test cycles. Executed and reported results in test management system, linking test outcomes to specific firmware builds. Maintained Pass / Fail / Pass with Issues / N/A status for each STC. Coordinated test cycle scheduling across Beats Studio Pro, Beats Wireless Headphones, and AirPods Max product timelines.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">CLI / Terminal (macOS)</div>
+ <div class="skill-desc">Used command-line interface for log extraction, file management, build flashing assistance, and scripted data operations during test execution and investigation.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">Terminal</span><span class="tag tag-tool">zsh</span>
+ <span class="tag tag-sw">macOS</span>
+ <span class="tag tag-sw">File Management</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Used CLI for DUT log extraction, audio dump management, and file organization across test cycles. Completed dedicated CLI/Terminal refresher training to formalize command-line proficiency early in role. Applied shell commands for batch file operations during investigation of multi-radar log sets.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Python Scripting</div>
+ <div class="skill-desc">Applied Python for data parsing, test result analysis, and automation of repetitive engineering workflows.</div>
+ <div class="skill-tags">
+ <span class="tag tag-tool">Python 3</span>
+ <span class="tag tag-sw">JSON</span><span class="tag tag-sw">Data Parsing</span>
+ <span class="tag tag-sw">Automation</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Used Python to parse and analyze large test result datasets from API outputs. Wrote scripts to extract, filter, and format 635 test case records and 186 radar records for reporting. Applied JSON manipulation to batch-process test data across 85 test cycles. Gained foundational scripting skills through team training and applied them to real test data workflows.</div>
+ </div>
+    <div class="skill-card">
+      <div class="skill-name">Python Automation — UART Logging Toolchain</div>
+      <div class="skill-desc">Developed a multi-component Python CLI tool to automate dual-channel UART log capture from hardware DUTs — replacing a manual, error-prone setup process with a repeatable, single-command workflow used across the team.</div>
+      <div class="skill-tags">
+        <span class="tag tag-tool">Python 3</span>
+        <span class="tag tag-tool">argparse</span>
+        <span class="tag tag-tool">subprocess</span><span class="tag tag-tool">Popen</span>
+        <span class="tag tag-tool">UART</span><span class="tag tag-tool">Serial</span>
+        <span class="tag tag-sw">macOS AppleScript</span><span class="tag tag-sw">osascript</span>
+        <span class="tag tag-sw">JSON Config Persistence</span>
+        <span class="tag tag-sw">zsh</span><span class="tag tag-sw">~/.zshrc</span>
+        <span class="tag tag-sw">glob</span><span class="tag tag-sw">os.scandir</span>
+      </div>
+      <div class="skill-impl"><strong>Implementation:</strong> Built a Python 3 CLI tool that automates the full UART logging session setup for a dual-earcup wireless headphone DUT. Auto-detects left and right UART serial ports by device suffix pattern, recursively discovers correct firmware build paths using glob and os.scandir sorted by modification time, and persists session state to a JSON config file between runs. Orchestrates three macOS Terminal windows simultaneously via osascript AppleScript — one per earcup (L/R) and one for a companion timestamper utility — with commands pre-loaded but gated on user confirmation, supporting a --baudrate override flag for hardware variants. A non-blocking background watcher using subprocess.Popen monitors for log directory creation and auto-opens Finder when ready. Shell aliases (logdrop, startlog) are injected into ~/.zshrc at runtime. Interactive build selection supports newest, index, last-used, and drag-path modes. Reduced per-session UART setup from ~10 minutes of manual terminal configuration to under 60 seconds.</div>
+    </div>
+
+ <div class="skill-card">
+ <div class="skill-name">iOS / macOS / WatchOS Platform Testing</div>
+ <div class="skill-desc">Operated and configured Apple platform devices across multiple OS versions as source devices, validating DUT behavior across the full Apple ecosystem.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">iOS 26/27</span>
+ <span class="tag tag-sw">macOS</span>
+ <span class="tag tag-sw">watchOS</span>
+ <span class="tag tag-sw">Android 16</span>
+ <span class="tag tag-sw">Windows 11</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed test cases across iOS (multiple builds), macOS, watchOS, Android 16 (Google Pixel 9), and Windows 11 Pro (Microsoft Surface). Managed simultaneous source device pairing and OS version tracking per test specification. Identified platform-specific regressions including Mac HFP routing and Android Google Assistant failures.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Third-Party App Integration Testing</div>
+ <div class="skill-desc">Validated DUT audio behavior within third-party communication and productivity apps across platforms.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">Cisco Webex</span>
+ <span class="tag tag-sw">Discord</span>
+ <span class="tag tag-sw">iMessage</span>
+ <span class="tag tag-sw">Google Assistant</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed HFP quality tests with Webex (macOS) for 10-call noise reduction validation. Tested iMessage voice notes via HFP. Ran 8-case Google Assistant session suite across Android source devices including activation, timeout, and MFB press scenarios across 5 firmware milestones. Filed 4 radars for persistent MFB press failures.</div>
+ </div>
+
+ </div>
+</section>
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 5. TEST METHODOLOGY -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-method">
+ <div class="section-header">
+ <div class="section-icon c-method">📋</div>
+ <div>
+ <div class="section-title">Test Methodology &amp; Planning</div>
+ <div class="section-sub">Structured test execution across milestones, sprint cycles, and field studies</div>
+ </div>
+ </div>
+ <div class="skill-grid">
+
+ <div class="skill-card">
+ <div class="skill-name">Sprint-Based Test Planning</div>
+ <div class="skill-desc">Participated in Agile-style sprint cycles, managing test case assignments, prioritization, and completion tracking in coordination with FW build schedules and release milestones.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">test management system</span><span class="tag tag-sw">Radar Sprint</span>
+ <span class="tag tag-sw">STC Scheduling</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Managed 85 test cycles aligned to test passes 1 through 3, release candidate, and release candidate 2 milestones across Beats Studio Pro, Beats Wireless Headphones, and AirPods Max. Tracked sprint progress via sprint-based defect tracking. Participated in test suite reorganization project to improve efficiency across product lines. Coordinated release candidate reschedule after build delays.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Milestone Test Phases</div>
+ <div class="skill-desc">Executed structured test phases from early FF builds through production: test pass, release readiness validation, Sanity, Field Study, early field failure analysis (Early Field Failure Analysis), and release candidate validation.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">test pass</span><span class="tag tag-sw">release readiness validation</span><span class="tag tag-sw">release candidate</span>
+ <span class="tag tag-sw">early field failure analysis</span><span class="tag tag-sw">Field Study</span>
+ <span class="tag tag-sw">Sanity</span><span class="tag tag-sw">test management system</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Ran test pass 3 testing for Beats Wireless Headphones, release readiness validation testing for Beats Studio Pro (multiple sequential firmware builds), early field failure analysis and early field failure analysis 2 testing, field study for Beats Wireless Headphones, and stress/listening validation. Executed test management system-driven sanity checks tied to specific build snapshots. Managed Beats Studio Pro release readiness validation through multiple iteration builds.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Regression &amp; Build Comparison Testing</div>
+ <div class="skill-desc">Systematically identified regressions between firmware builds by running baseline test suites and comparing outcomes, maintaining build-to-result traceability.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">Build Comparison</span>
+ <span class="tag tag-sw">Regression Analysis</span>
+ <span class="tag tag-sw">test management system</span><span class="tag tag-sw">Radar</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Tracked regressions across 25+ firmware builds for Beats Wireless Headphones across multiple sequential builds. Identified and filed regressions for bookend tone failures persistent across 5 consecutive builds, HFP UL garble recurring in release candidate builds, and ANC imbalance introduced in firmware build. Provided build-to-build FFT comparisons to support engineering root cause analysis.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Experiential / Real-World Testing</div>
+ <div class="skill-desc">Conducted real-world experiential tests simulating actual user scenarios: running outdoors, cross-body pocket audio, cafe environments, commuting, and wind conditions.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">Field Testing</span>
+ <span class="tag tag-hw">iPhone</span><span class="tag tag-hw">Apple Watch</span>
+ <span class="tag tag-sw">Outdoor</span><span class="tag tag-sw">Indoor</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed 12-case Cross Body A2DP experiential suite testing all four pocket positions + transitions across 6 test cycles. Ran outdoor running HFP tests across three listening modes (ANC/Transparency/Bypass). Tested cafe scenarios with Hoodie, Peloton treadmill exercise, and moving car (windows open/closed). Filed radars for HFP issues observed exclusively in real-world conditions.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">EarCup Validation Testing</div>
+ <div class="skill-desc">Executed comprehensive earcup swap validation for over-ear headphone products, testing ENTER / EXIT / REPLACE operations across all listening modes and spatial stereo configurations.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">Beats Wireless Headphones</span><span class="tag tag-hw">Beats Studio Pro</span>
+ <span class="tag tag-sw">A2DP</span><span class="tag tag-sw">HFP</span>
+ <span class="tag tag-sw">Spatial Stereo</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed 50-case earcup validation suites across three test cycles (3 firmware milestones) covering 9 spatial configurations (ANC/Bypass/Transparency × OFF/Fixed/Head Tracked) for both A2DP and HFP paths. Filed 4 radars for HFP earcup swap failures (ANC/Bypass/Transparency listening modes). Results showed REPLACE operations had highest failure rate.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">UI &amp; Interaction Testing</div>
+ <div class="skill-desc">Validated hardware UI controls including Digital Crown volume, bookend tones, Multi-Function Button (MFB), On/Off-Head detection, Head Gesture (Bobble) recognition, and Voice Assistant activation.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">Digital Crown</span><span class="tag tag-hw">MFB</span>
+ <span class="tag tag-sw">OHD</span><span class="tag tag-sw">Bobble</span>
+ <span class="tag tag-sw">HS/JS</span><span class="tag tag-sw">Siri</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Executed 7-case Digital Crown suite across 5 milestones covering UI volume ticks, HFP/A2DP quality during crown use, and bookend tones. Filed 6 bookend-tone failure radars (iOS and macOS) tracking through 3 builds. Ran 7-case Bobble head gesture suite (reply, dismiss, accept, decline) across 5 milestones. Tested HS/JS barge-in, idle 10x, and Siri ducking via Crown.</div>
+ </div>
+
+ </div>
+</section>
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 6. DEFECT MANAGEMENT -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-bug">
+ <div class="section-header">
+ <div class="section-icon c-bug">🐛</div>
+ <div>
+ <div class="section-title">Defect Identification &amp; Management</div>
+ <div class="section-sub">Root cause analysis, defect lifecycle, and cross-team bug resolution</div>
+ </div>
+ </div>
+ <div class="skill-grid">
+
+ <div class="skill-card">
+ <div class="skill-name">Defect Reproduction &amp; Documentation</div>
+ <div class="skill-desc">Consistently reproduced complex intermittent audio defects and documented them with detailed steps, build info, timestamps, reproducibility rates, and supporting attachments.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">Radar</span>
+ <span class="tag tag-sw">Timestamps</span><span class="tag tag-sw">Logs</span>
+ <span class="tag tag-sw">Audio Dumps</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Filed 102 defects with structured descriptions including Summary, User Impact, Recovery Steps, Reproducibility Rate, Test Setup, Preconditions, and Steps to Reproduce. Provided detailed per-event timestamps for intermittent ANC failures and audio routing bugs. Iterated on descriptions based on engineering feedback across multi-day diagnosis threads.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Crash &amp; Hang Analysis</div>
+ <div class="skill-desc">Identified and documented DUT crash scenarios under specific BT and audio state conditions, providing logs and reproducible sequences for firmware engineering investigation.</div>
+ <div class="skill-tags">
+ <span class="tag tag-hw">Beats Studio Pro</span><span class="tag tag-hw">Beats Wireless Headphones</span>
+ <span class="tag tag-sw">Crash Logs</span>
+ <span class="tag tag-sw">DUT Logs</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Filed 12 Crash/Hang/Data Loss radars including DUT crash in Wireless Splitter during USB-C disconnect, on-head crash after rapid Smart Case removal, and A2DP USB streaming crash. Provided crash log attachments and precise reproduction sequences. Tracked crash through duplicate chain resolution across firmware iterations.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Duplicate &amp; Triage Management</div>
+ <div class="skill-desc">Identified duplicate radars across filing sessions, linked related issues, and managed triage to avoid redundant engineering investigation.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">Radar Triage</span>
+ <span class="tag tag-sw">Duplicate Tracking</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Correctly identified and marked duplicates for 28 radars across the Beats Studio Pro and Beats Wireless Headphones product lines. Linked related ANC imbalance radars across AirPods Max and Beats Wireless Headphones to track common root cause. Identified when newly filed issues matched existing known issues (e.g. internal defect reference Spatial Audio known issue chain).</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Regression Root Cause Support</div>
+ <div class="skill-desc">Provided engineering teams with structured data to support root cause analysis — including build bisection data, timestamp correlations, and reproducibility under specific conditions.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">Build Bisection</span>
+ <span class="tag tag-sw">Data Logging</span>
+ <span class="tag tag-sw">Radar</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Provided L/R cup identification for ANC imbalance events across 30+ timestamps at FW engineer request. Re-tested on new builds (firmware build+, firmware build) to confirm fix regressions. Filed additional log-collection radars at FW team request for specific failure scenarios. Responded to diagnosis notes within 24 hours on 13 open radars.</div>
+ </div>
+
+ </div>
+</section>
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 7. CROSS-TEAM COLLABORATION -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-collab">
+ <div class="section-header">
+ <div class="section-icon c-collab">🤝</div>
+ <div>
+ <div class="section-title">Cross-Team Collaboration &amp; Communication</div>
+ <div class="section-sub">Working with FW, SW, SQA, and platform teams across product milestones</div>
+ </div>
+ </div>
+ <div class="skill-grid">
+
+ <div class="skill-card">
+ <div class="skill-name">Firmware &amp; Software Team Coordination</div>
+ <div class="skill-desc">Collaborated daily with firmware engineers, software engineers, and SQA leads to triage defects, provide diagnostic data, and validate fixes across rapid build cycles.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">FW Teams</span>
+ <span class="tag tag-sw">SW Teams</span>
+ <span class="tag tag-sw">Radar Diagnosis</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Engaged in 84 active diagnosis threads across 13+ engineers from FW Audio, BT, ANC, and SW platform teams. Provided iterative test data updates, re-tested on new builds at engineering request, and updated radar descriptions per engineer guidance. Coordinated with a firmware engineering partner, a firmware engineering partner, and an SQA engineering partner teams on Beats Wireless Headphones and AirPods Max ANC issues.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Test Case Authoring &amp; Suite Development</div>
+ <div class="skill-desc">Contributed to test case development and suite organization — updating existing cases, training on new test methodologies, and organizing test suites for efficiency.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">STC Authoring</span>
+ <span class="tag tag-sw">Test Suite Org</span>
+ <span class="tag tag-sw">test management system</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Led test suite organization project to restructure test cases for improved sprint efficiency. Authored and updated Spatialize Stereo 180° rotation test case. Trained on new test cases with senior SQA team member a senior SQA engineer for spatial audio testing. Updated B463/B607 test case baseline data across 5 audio measurement test cases.</div>
+ </div>
+
+ <div class="skill-card">
+ <div class="skill-name">Documentation &amp; Reporting</div>
+ <div class="skill-desc">Maintained clear and accurate test documentation including test result reports, radar summaries, and build validation status reports for cross-functional visibility.</div>
+ <div class="skill-tags">
+ <span class="tag tag-sw">HTML Reports</span>
+ <span class="tag tag-sw">Radar Tracking</span>
+ <span class="tag tag-sw">Test Cycle Reports</span>
+ </div>
+ <div class="skill-impl"><strong>Implementation:</strong> Generated comprehensive HTML test cycle reports covering 85 cycles and 635 test cases with pass/fail/status tracking. Maintained Radar Tracking radar for real-time status visibility. Produced radar summary slides for 102 product defects across three product lines. Provided structured noise floor, echo, and distractor test data to FW teams.</div>
+ </div>
+
+ </div>
+</section>
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- FULL SKILL MATRIX -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="section" id="skills-summary">
+ <div class="section-header">
+ <div class="section-icon" style="background:#2a2a2e;color:#f0f0f5">📊</div>
+ <div>
+ <div class="section-title">Full Skill Matrix</div>
+ <div class="section-sub">Complete listing of all skills, tools, and proficiency indicators</div>
+ </div>
+ </div>
+
+ <div class="summary-wrap">
+ <table class="summary-table">
+ <thead>
+ <tr>
+ <th>Skill</th>
+ <th>Category</th>
+ <th>Tools / Equipment</th>
+ <th>Evidence</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr><td>A2DP Audio Quality Testing</td><td>Bluetooth Audio</td><td>test management system, APx, iOS/macOS/Android</td><td>635 STCs, 12+ filed radars</td></tr>
+ <tr><td>HFP Call Quality (DL/UL)</td><td>Bluetooth Audio</td><td>iOS Cellular, macOS, Webex, iMessage</td><td>10+ HFP radars, 5 test cycles</td></tr>
+ <tr><td>Triangle Mode (Multi-Device)</td><td>Bluetooth Audio</td><td>iPhone, Apple Watch, test management system</td><td>7 cycles, 5 radars</td></tr>
+ <tr><td>ANC Validation</td><td>Audio Engineering</td><td>Beats Wireless Headphones, AirPods Max, Field Study</td><td>6 ANC radars, 15-case Adaptive ANC suite</td></tr>
+ <tr><td>Spatial Audio / Head Tracking</td><td>Audio Engineering</td><td>HAT, APx, iOS Audio</td><td>5 milestone test cycles</td></tr>
+ <tr><td>EN50332 Loudness Compliance</td><td>Audio Engineering</td><td>APx Analyzer, AUX/BT</td><td>4 compliance test cycles</td></tr>
+ <tr><td>FFT Spectrum Analysis</td><td>Audio Engineering</td><td>APx Analyzer</td><td>HFP UL/DL across builds</td></tr>
+ <tr><td>Hearing Health — Headphone Audio Exposure (HAE)</td><td>Audio Engineering</td><td>iOS, WatchOS</td><td>3 product lines validated</td></tr>
+ <tr><td>Listening Mode Transitions</td><td>Audio Engineering</td><td>Beats Wireless Headphones, AirPods Max, iOS</td><td>Multiple radars, 15 transition cases</td></tr>
+ <tr><td>Auto EQ Testing</td><td>Audio Engineering</td><td>Beats Studio Pro, APx</td><td>3-case suite, 1 regression radar</td></tr>
+ <tr><td>Live Listen Validation</td><td>Audio Engineering</td><td>iPhone, Beats Studio Pro</td><td>4-case suite</td></tr>
+ <tr><td>Wired / USB-C Audio</td><td>Audio Engineering</td><td>APx, iOS, macOS</td><td>Lossless validation, SPCV compliance</td></tr>
+ <tr><td>EarCup Validation</td><td>Test Methodology</td><td>Beats Wireless Headphones, test management system</td><td>3 cycles × 50 cases = 150 executions</td></tr>
+ <tr><td>Experiential / Field Testing</td><td>Test Methodology</td><td>iPhone, Watch, outdoor environments</td><td>6 Cross Body cycles, 3 running cycles</td></tr>
+ <tr><td>Regression Testing</td><td>Test Methodology</td><td>Radar, test management system</td><td>25+ firmware builds tracked</td></tr>
+ <tr><td>Crash / Hang Analysis</td><td>Defect Management</td><td>DUT Logs, Radar</td><td>12 Crash/Hang radars filed</td></tr>
+ <tr><td>Defect Reproduction</td><td>Defect Management</td><td>Radar, DUT Logs, Audio Dumps</td><td>102 structured radar filings</td></tr>
+ <tr><td>Duplicate / Triage</td><td>Defect Management</td><td>Radar</td><td>28 duplicates identified</td></tr>
+ <tr><td>Digital Crown / MFB UI</td><td>Test Methodology</td><td>Beats Studio Pro, Beats Wireless Headphones, iOS, macOS</td><td>5 milestone cycles, 6 filed radars</td></tr>
+ <tr><td>Head Gesture (Bobble)</td><td>Test Methodology</td><td>Beats Studio Pro, Beats Wireless Headphones, iOS</td><td>5 milestone cycles × 7 cases</td></tr>
+ <tr><td>Voice Assistant (Google)</td><td>Test Methodology</td><td>Android / Google Pixel 9</td><td>5 cycles × 8 cases, 4 radars</td></tr>
+ <tr><td>Smart Routing</td><td>Bluetooth Audio</td><td>iPhone, iPad, Mac</td><td>9-case suite, 2 filed radars</td></tr>
+ <tr><td>Wireless Splitter</td><td>Bluetooth Audio</td><td>Beats Studio Pro, AirPods Max, iOS</td><td>3 filed radars</td></tr>
+ <tr><td>BTLE / Pairing Stability</td><td>Bluetooth Audio</td><td>iOS, Android, Windows</td><td>Multiple radars filed</td></tr>
+ <tr><td>Apple Radar System</td><td>Tools</td><td>Radar web + rdar:// links</td><td>186 total radars managed</td></tr>
+ <tr><td>test management system Test Management</td><td>Tools</td><td>test management system / STC scheduling</td><td>635 STCs across 85 cycles</td></tr>
+ <tr><td>APx Audio Precision</td><td>Tools / Equipment</td><td>APx Series Analyzer</td><td>EN50332, FFT, SPCV measurements</td></tr>
+ <tr><td>Head Acoustics Turntable (HAT)</td><td>Equipment</td><td>HAT calibration rig</td><td>Spatial audio measurement calibration</td></tr>
+ <tr><td>RF Shielded Enclosure / Isolation</td><td>Equipment</td><td>RF Box</td><td>BT coexistence testing</td></tr>
+ <tr><td>CLI / Terminal (macOS)</td><td>Tools</td><td>zsh / bash, macOS Terminal</td><td>Log extraction, file management</td></tr>
+ <tr><td>Python Scripting</td><td>Tools</td><td>Python 3, JSON</td><td>Test data parsing and reporting</td></tr>
+ <tr><td>iOS Testing</td><td>Platform</td><td>iPhone 12–16 Pro Max, iOS 26/27</td><td>Primary test source across all cycles</td></tr>
+ <tr><td>macOS Testing</td><td>Platform</td><td>Mac, macOS</td><td>HFP, USB, Digital Crown, Smart Routing</td></tr>
+ <tr><td>Android Testing</td><td>Platform</td><td>Google Pixel 9, Android 16</td><td>Google Assistant, HFP testing</td></tr>
+ <tr><td>WatchOS Testing</td><td>Platform</td><td>Apple Watch</td><td>Triangle Mode, HAE, Hearing Health</td></tr>
+ <tr><td>Windows Testing</td><td>Platform</td><td>Microsoft Surface, Windows 11</td><td>Windows Telephony, HFP testing</td></tr>
+ <tr><td>Beats Studio Pro (Beats Studio Pro)</td><td>Hardware</td><td>pre-production, pre-production, Production</td><td>test pass, release readiness validation, early field failure analysis, test management system Sanity</td></tr>
+ <tr><td>Beats Wireless Headphones </td><td>Hardware</td><td>pre-production, pre-production, pre-production, release candidate builds</td><td>test pass 3, Field Study, release candidate, release candidate 2</td></tr>
+ <tr><td>AirPods Max (AirPods Max 2)</td><td>Hardware</td><td>pre-production builds</td><td>ANC, Spatial Audio, HFP testing</td></tr>
+ <tr><td>Third-Party App Testing</td><td>Test Methodology</td><td>Webex, Discord, iMessage</td><td>HFP, voice note, call quality</td></tr>
+ <tr><td>Cross-Functional Communication</td><td>Collaboration</td><td>Radar Diagnosis, FW/SW teams</td><td>84 active diagnosis threads</td></tr>
+ <tr><td>Test Suite Organization</td><td>Collaboration</td><td>test management system / STC system</td><td>Suite reorganization project</td></tr>
+ </tbody>
+ </table>
+ </div>
+</section>
+
+</div><!-- /container -->
+</div>
+
+<div class="tab-panel" id="panel-impl">
+<div class="hero">
+  <h1>Implementation Summary</h1>
+  <div class="hero-name">Aaron Renner</div>
+  <div class="hero-role" style="font-size:.9rem;color:#8e8e93;margin-top:2px">riznenna@yahoo.com &nbsp;·&nbsp; 1 (310) 740-6760 &nbsp;·&nbsp; Los Angeles, CA</div>
+  <div class="hero-role">SQA Audio Engineer &nbsp;·&nbsp; Consumer Electronics &nbsp;·&nbsp; Apple</div>
+  <div class="hero-sub">
+    A consolidated account of how each skill was applied in practice — grounded in real test cycles,
+    defect records, and cross-functional engineering work across three consumer audio product lines.
+  </div>
+  <div class="stat-row">
+    <div class="stat-pill"><div class="stat-n" style="color:#2997ff">635</div><div class="stat-l">Test Cases Executed</div></div>
+    <div class="stat-pill"><div class="stat-n" style="color:#ff9f0a">85</div><div class="stat-l">Test Cycles</div></div>
+    <div class="stat-pill"><div class="stat-n" style="color:#ff453a">102</div><div class="stat-l">Defects Filed</div></div>
+    <div class="stat-pill"><div class="stat-n" style="color:#30d158">3</div><div class="stat-l">Product Lines</div></div>
+    <div class="stat-pill"><div class="stat-n" style="color:#bf5af2">5</div><div class="stat-l">Platforms</div></div>
+    <div class="stat-pill"><div class="stat-n" style="color:#ffd60a">37</div><div class="stat-l">Distinct Skills</div></div>
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <span class="nav-label">Jump to:</span>
+  <a class="nav-link" href="#impl-audio">🎧 Audio</a>
+  <a class="nav-link" href="#impl-bt">📡 Bluetooth</a>
+  <a class="nav-link" href="#impl-hw">🔧 Hardware</a>
+  <a class="nav-link" href="#impl-sw">💻 Software</a>
+  <a class="nav-link" href="#impl-method">📋 Methodology</a>
+  <a class="nav-link" href="#impl-bug">🐛 Defects</a>
+  <a class="nav-link" href="#impl-collab">🤝 Collaboration</a>
+</nav>
+
+<div class="container">
+
+  <section class="sec" id="impl-audio">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#1a2e2e;color:#5ac8fa">🎧</div>
+      <div>
+        <h2 class="sec-title" style="color:#5ac8fa">Audio Engineering &amp; Measurement</h2>
+        <p class="sec-sub">Objective and subjective evaluation of consumer audio products</p>
+      </div>
+    </div>
+    <div class="impl-grid">
+      
+        <div class="impl-card">
+          <div class="impl-skill-name">Objective Audio Measurement — APx</div>
+          <p class="impl-text">Ran compliance/safety loudness tests (EN50332-1 &amp; EN50332-2) for Beats Beats Studio Pro and Beats Wireless Headphones product lines. Conducted FFT spectrum comparisons between firmware builds for both uplink and downlink HFP paths. Used glitch detection to validate A2DP stream integrity across iOS, macOS, and Android sources.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Subjective Audio Evaluation</div>
+          <p class="impl-text">Conducted subjective A2DP music quality, podcast playback, and HFP downlink/uplink evaluations across all three Beats/AirPods product lines. Evaluated left/right stereo balance, EQ consistency, and fade-in/out quality. Filed radars when perceptual quality fell outside acceptable parameters.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">ANC &amp; Listening Mode Validation</div>
+          <p class="impl-text">Ran ANC field study tests (vacuum, garbage disposal, driving with windows open, food blender). Validated Adaptive ANC quiet-to-loud and loud-to-quiet transitions. Filed 6+ radars for ANC L/R imbalance, delayed LM transitions, and occlusion artifacts on Beats Wireless Headphones and AirPods Max. Executed 15-case Adaptive ANC suite covering FaceTime, Siri, A2DP, and HFP transitions.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Spatial Audio / Spatialized Stereo</div>
+          <p class="impl-text">Executed Spatialized Stereo test suites across 4 firmware milestones (Beats Studio Pro test pass, Beats Wireless Headphones test pass 3, release candidate, release candidate 2). Validated Head Tracked position during A2DP, Fixed Mode during calls. Filed a defect for Spatial Audio unavailability during A2DP streaming and tracked resolution to close.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Hearing Health (Headphone Audio Exposure — HAE) Compliance</div>
+          <p class="impl-text">Executed Headphone Audio Levels (Headphone Audio Exposure — HAE) test cases for Beats Studio Pro, Beats Wireless Headphones, and AirPods Max on both iOS and WatchOS sources across multiple test cycles. Validated that DUT audio exposure reporting met Apple internal standards.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Wired &amp; USB-C Audio Testing</div>
+          <p class="impl-text">Ran AUX audio EN50332 compliance and SPCV (EN50332-2) tests using APx. Validated USBC lossless audio playback quality on iOS. Executed unified audio switch tests between BT and USB while streaming.</p>
+        </div>
+    </div>
+  </section>
+  <section class="sec" id="impl-bt">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#2a1a3a;color:#bf5af2">📡</div>
+      <div>
+        <h2 class="sec-title" style="color:#bf5af2">Bluetooth Audio &amp; Protocol Testing</h2>
+        <p class="sec-sub">A2DP, HFP, AVRCP, BTLE, and multi-device routing validation</p>
+      </div>
+    </div>
+    <div class="impl-grid">
+      
+        <div class="impl-card">
+          <div class="impl-skill-name">A2DP Profile Testing</div>
+          <p class="impl-text">Executed 12-case Cross Body Experiential A2DP suites across 6 test cycles, testing audio quality in all four pocket positions and phone-hand transitions at up to 2m distance. Validated codec switching, EN50332 loudness, and left/right stereo output. Ran AVRCP next/previous track and play/pause controls.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">HFP Call Quality Testing</div>
+          <p class="impl-text">Ran HFP FFT spectrum comparison for UL and DL paths across builds. Executed experiential HFP running tests (outdoor/indoor) across three listening modes. Tested 10 DL calls with Noise Reduction on macOS Webex. Filed 10+ radars for HFP audio routing failures, garbled audio, and DL quality regressions.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Multi-Device BT Routing (Multi-Device Routing)</div>
+          <p class="impl-text">Executed full Multi-Device BT Routing suites (16 cases) across 7 test cycles covering Idle↔A2DP, Idle↔HFP state transitions, incoming/outgoing calls via Watch, A2DP music quality, HFP DL/UL, EN50332 loudness, codec validation, and WiFi/BT coexistence glitch detection. Filed 5 radars for volume defaults, HFP DL failures, and state transition bugs.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Smart Routing &amp; Multi-Source Management</div>
+          <p class="impl-text">Executed 9-case Smart Routing suite testing iOS↔iPad and iOS↔Mac routing for A2DP, HFP incoming/outgoing calls, and video A2DP. Filed 2 radars for Mac HFP incoming call routing failures persisting across builds.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Wireless Splitter Testing</div>
+          <p class="impl-text">Filed 3 radars for Wireless Splitter failures including DUT crash during USB-C disconnection and A2DP stream start failure. Investigated and reproduced splitter UI issues. Identified AirPods Max crash during simultaneous BT + USB-C streaming.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">BTLE &amp; Pairing Validation</div>
+          <p class="impl-text">Filed radars for BTLE right-cup silent failure (Beats Wireless Headphones), APNS TTR implicit keep-alive timer desync, and DUT connection failures on TideDune firmware. Reproduced and documented pairing instability on Beats Wireless Headphones EVT builds.</p>
+        </div>
+    </div>
+  </section>
+  <section class="sec" id="impl-hw">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#0d2e1b;color:#30d158">🔧</div>
+      <div>
+        <h2 class="sec-title" style="color:#30d158">Hardware &amp; Lab Equipment</h2>
+        <p class="sec-sub">Devices under test, source hardware, and specialized audio lab equipment</p>
+      </div>
+    </div>
+    <div class="impl-grid">
+      
+        <div class="impl-card">
+          <div class="impl-skill-name">DUT Hardware — Beats &amp; AirPods</div>
+          <p class="impl-text">Tested Beats Studio Pro across pre-production, pre-production, and production-fused builds across multiple sequential builds. Tested Beats Wireless Headphones across pre-production, pre-production, pre-production, and release candidate builds across multiple sequential builds. Tested AirPods Max on pre-production builds across multiple sequential builds. Managed DUT firmware flashing, logging setup, and hardware identification across all test cycles.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Source Device Management</div>
+          <p class="impl-text">Paired and managed DUT connections across all source platforms simultaneously for multi-device routing tests. Maintained specific OS/SW builds per test requirement (iOS 27, Android 16, Windows 11 Pro). Operated Google Pixel 9 for Android HFP and Google Assistant testing.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">APx Audio Precision Analyzer</div>
+          <p class="impl-text">Set up and ran EN50332-1 compliance loudness tests for Beats Studio Pro via AUX and BT paths. Executed EN50332-2 SPCV tests. Used FFT spectrum comparison to baseline and compare audio quality between firmware builds for both A2DP and HFP paths.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">HAT (Head Acoustics Turntable)</div>
+          <p class="impl-text">Reviewed HAT calibration procedures with senior team members. Applied calibration to spatial audio 180° rotation tests during A2DP playback of 1kHz sine at -30dB. Maintained calibration documentation for measurement traceability.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">RF Shielded Enclosure &amp; Isolation Chamber</div>
+          <p class="impl-text">Configured RF Shielded Enclosure setup at lab workstation for controlled BT testing environment. Used RF isolation for repeatable WiFi/BT coexistence glitch detection tests across product lines. Documented setup procedures for team reference.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">DUT Logging &amp; Data Collection</div>
+          <p class="impl-text">Collected DUT logs and audio dumps for 20+ filed radars, including ANC imbalance, HFP routing failures, and crash investigations. Used CLI/Terminal for log extraction and file management. Maintained detailed timestamps for log-to-symptom correlation. Coordinated log collection with FW and SW teams for radars requiring diagnostic iteration.</p>
+        </div>
+    </div>
+  </section>
+  <section class="sec" id="impl-sw">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#2e1e04;color:#ff9f0a">💻</div>
+      <div>
+        <h2 class="sec-title" style="color:#ff9f0a">Software &amp; Tools Proficiency</h2>
+        <p class="sec-sub">Engineering tools, test management systems, and scripting used in daily workflow</p>
+      </div>
+    </div>
+    <div class="impl-grid">
+      
+        <div class="impl-card">
+          <div class="impl-skill-name">Apple Radar (Bug Tracking)</div>
+          <p class="impl-text">Filed 102 defects across three product lines over 5 months. Managed defect lifecycle from full triage-to-resolution lifecycle. Responded to diagnosis requests from FW and SW engineers, provided additional timestamps, log updates, and repro steps. Tracked duplicate chains and escalated regressions to senior staff.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">test management system (Build &amp; Test System)</div>
+          <p class="impl-text">Managed 635 scheduled test cases (STCs) across 85 test cycles. Executed and reported results in test management system, linking test outcomes to specific firmware builds. Maintained Pass / Fail / Pass with Issues / N/A status for each STC. Coordinated test cycle scheduling across Beats Studio Pro, Beats Wireless Headphones, and AirPods Max product timelines.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">CLI / Terminal (macOS)</div>
+          <p class="impl-text">Used CLI for DUT log extraction, audio dump management, and file organization across test cycles. Completed dedicated CLI/Terminal refresher training to formalize command-line proficiency early in role. Applied shell commands for batch file operations during investigation of multi-radar log sets.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Python Scripting</div>
+          <p class="impl-text">Used Python to parse and analyze large test result datasets from API outputs. Wrote scripts to extract, filter, and format 635 test case records and 186 radar records for reporting. Applied JSON manipulation to batch-process test data across 85 test cycles. Gained foundational scripting skills through team training and applied them to real test data workflows.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Python Automation — UART Logging Toolchain</div>
+          <p class="impl-text">Built a Python 3 CLI tool that automates the complete UART logging session setup for a dual-earcup wireless headphone device under test. Auto-detects left and right UART serial ports by device suffix pattern, recursively discovers correct firmware build paths using glob and os.scandir sorted by modification time, and persists session state to a JSON config file between runs. Orchestrates three macOS Terminal windows simultaneously via osascript AppleScript — one per earcup (L/R) and one for a companion timestamper — with commands pre-loaded but gated on user confirmation, supporting a --baudrate override flag for hardware build variants. A non-blocking background watcher using subprocess.Popen monitors for log directory creation and auto-opens Finder when ready. Shell aliases are injected into ~/.zshrc at runtime. Supports interactive build selection (newest, index, last-used, drag-path) and a --reset flag for config management. Reduced per-session UART setup from ~10 minutes of manual terminal configuration to under 60 seconds.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">iOS / macOS / WatchOS Platform Testing</div>
+          <p class="impl-text">Executed test cases across iOS (multiple builds), macOS, watchOS, Android 16 (Google Pixel 9), and Windows 11 Pro (Microsoft Surface). Managed simultaneous source device pairing and OS version tracking per test specification. Identified platform-specific regressions including Mac HFP routing and Android Google Assistant failures.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Third-Party App Integration Testing</div>
+          <p class="impl-text">Executed HFP quality tests with Webex (macOS) for 10-call noise reduction validation. Tested iMessage voice notes via HFP. Ran 8-case Google Assistant session suite across Android source devices including activation, timeout, and MFB press scenarios across 5 firmware milestones. Filed 4 radars for persistent MFB press failures.</p>
+        </div>
+    </div>
+  </section>
+  <section class="sec" id="impl-method">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#0a2240;color:#2997ff">📋</div>
+      <div>
+        <h2 class="sec-title" style="color:#2997ff">Test Methodology &amp; Planning</h2>
+        <p class="sec-sub">Structured test execution across milestones, sprint cycles, and field studies</p>
+      </div>
+    </div>
+    <div class="impl-grid">
+      
+        <div class="impl-card">
+          <div class="impl-skill-name">Sprint-Based Test Planning</div>
+          <p class="impl-text">Managed 85 test cycles aligned to test passes 1 through 3, release candidate, and release candidate 2 milestones across Beats Studio Pro, Beats Wireless Headphones, and AirPods Max. Tracked sprint progress via sprint-based defect tracking. Participated in test suite reorganization project to improve efficiency across product lines. Coordinated release candidate reschedule after build delays.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Milestone Test Phases</div>
+          <p class="impl-text">Ran test pass 3 testing for Beats Wireless Headphones, release readiness validation testing for Beats Studio Pro (multiple sequential firmware builds), early field failure analysis and early field failure analysis 2 testing, field study for Beats Wireless Headphones, and stress/listening validation. Executed test management system-driven sanity checks tied to specific build snapshots. Managed Beats Studio Pro release readiness validation through multiple iteration builds.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Regression &amp; Build Comparison Testing</div>
+          <p class="impl-text">Tracked regressions across 25+ firmware builds for Beats Wireless Headphones across multiple sequential builds. Identified and filed regressions for bookend tone failures persistent across 5 consecutive builds, HFP UL garble recurring in release candidate builds, and ANC imbalance introduced in firmware build. Provided build-to-build FFT comparisons to support engineering root cause analysis.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Experiential / Real-World Testing</div>
+          <p class="impl-text">Executed 12-case Cross Body A2DP experiential suite testing all four pocket positions + transitions across 6 test cycles. Ran outdoor running HFP tests across three listening modes (ANC/Transparency/Bypass). Tested cafe scenarios with Hoodie, Peloton treadmill exercise, and moving car (windows open/closed). Filed radars for HFP issues observed exclusively in real-world conditions.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">EarCup Validation Testing</div>
+          <p class="impl-text">Executed 50-case earcup validation suites across three test cycles (3 firmware milestones) covering 9 spatial configurations (ANC/Bypass/Transparency × OFF/Fixed/Head Tracked) for both A2DP and HFP paths. Filed 4 radars for HFP earcup swap failures (ANC/Bypass/Transparency listening modes). Results showed REPLACE operations had highest failure rate.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">UI &amp; Interaction Testing</div>
+          <p class="impl-text">Executed 7-case Digital Crown suite across 5 milestones covering UI volume ticks, HFP/A2DP quality during crown use, and bookend tones. Filed 6 bookend-tone failure radars (iOS and macOS) tracking through 3 builds. Ran 7-case Bobble head gesture suite (reply, dismiss, accept, decline) across 5 milestones. Tested HS/JS barge-in, idle 10x, and Siri ducking via Crown.</p>
+        </div>
+    </div>
+  </section>
+  <section class="sec" id="impl-bug">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#2e0d0d;color:#ff453a">🐛</div>
+      <div>
+        <h2 class="sec-title" style="color:#ff453a">Defect Identification &amp; Management</h2>
+        <p class="sec-sub">Root cause analysis, defect lifecycle, and cross-team bug resolution</p>
+      </div>
+    </div>
+    <div class="impl-grid">
+      
+        <div class="impl-card">
+          <div class="impl-skill-name">Defect Reproduction &amp; Documentation</div>
+          <p class="impl-text">Filed 102 defects with structured descriptions including Summary, User Impact, Recovery Steps, Reproducibility Rate, Test Setup, Preconditions, and Steps to Reproduce. Provided detailed per-event timestamps for intermittent ANC failures and audio routing bugs. Iterated on descriptions based on engineering feedback across multi-day diagnosis threads.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Crash &amp; Hang Analysis</div>
+          <p class="impl-text">Filed 12 Crash/Hang/Data Loss radars including DUT crash in Wireless Splitter during USB-C disconnect, on-head crash after rapid Smart Case removal, and A2DP USB streaming crash. Provided crash log attachments and precise reproduction sequences. Tracked crash through duplicate chain resolution across firmware iterations.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Duplicate &amp; Triage Management</div>
+          <p class="impl-text">Correctly identified and marked duplicates for 28 radars across the Beats Studio Pro and Beats Wireless Headphones product lines. Linked related ANC imbalance radars across AirPods Max and Beats Wireless Headphones to track common root cause. Identified when newly filed issues matched existing known issues (e.g. internal defect reference Spatial Audio known issue chain).</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Regression Root Cause Support</div>
+          <p class="impl-text">Provided L/R cup identification for ANC imbalance events across 30+ timestamps at FW engineer request. Re-tested on new builds (firmware build+, firmware build) to confirm fix regressions. Filed additional log-collection radars at FW team request for specific failure scenarios. Responded to diagnosis notes within 24 hours on 13 open radars.</p>
+        </div>
+    </div>
+  </section>
+  <section class="sec" id="impl-collab">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#2a2800;color:#ffd60a">🤝</div>
+      <div>
+        <h2 class="sec-title" style="color:#ffd60a">Cross-Team Collaboration &amp; Communication</h2>
+        <p class="sec-sub">Working with FW, SW, SQA, and platform teams across product milestones</p>
+      </div>
+    </div>
+    <div class="impl-grid">
+      
+        <div class="impl-card">
+          <div class="impl-skill-name">Firmware &amp; Software Team Coordination</div>
+          <p class="impl-text">Engaged in 84 active diagnosis threads across 13+ engineers from FW Audio, BT, ANC, and SW platform teams. Provided iterative test data updates, re-tested on new builds at engineering request, and updated radar descriptions per engineer guidance. Coordinated with a firmware engineering partner, a firmware engineering partner, and an SQA engineering partner teams on Beats Wireless Headphones and AirPods Max ANC issues.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Test Case Authoring &amp; Suite Development</div>
+          <p class="impl-text">Led test suite organization project to restructure test cases for improved sprint efficiency. Authored and updated Spatialize Stereo 180° rotation test case. Trained on new test cases with senior SQA team member a senior SQA engineer for spatial audio testing. Updated B463/B607 test case baseline data across 5 audio measurement test cases.</p>
+        </div>
+        <div class="impl-card">
+          <div class="impl-skill-name">Documentation &amp; Reporting</div>
+          <p class="impl-text">Generated comprehensive HTML test cycle reports covering 85 cycles and 635 test cases with pass/fail/status tracking. Maintained Radar Tracking radar for real-time status visibility. Produced radar summary slides for 102 product defects across three product lines. Provided structured noise floor, echo, and distractor test data to FW teams.</p>
+        </div>
+    </div>
+  </section>
+</div>
+
+<div class="footer">
+  Aaron Renner &nbsp;·&nbsp; riznenna@yahoo.com &nbsp;·&nbsp; 1 (310) 740-6760 &nbsp;·&nbsp; Los Angeles, CA<br>
+  <span style="color:#3a3a3c;font-size:.72rem">All program code names, internal build identifiers, and colleague names have been removed from the public version of this document.</span>
+</div>
+</div>
+
+<div class="tab-panel tab-cv" id="panel-cv">
+  <div class="page">
+    
+  <div class="page">
+    <div class="header">
+      <div class="name-row">
+        <div class="color-squares"><div class="sq-orange"></div><div class="sq-red"></div></div>
+        <div class="name">Aaron Renner</div>
+      </div>
+      <div class="contact-line">
+        1 (310) 740-6760
+        <span class="contact-sep">|</span> Los Angeles, CA 90066
+        <span class="contact-sep">|</span> <a href="mailto:riznenna@yahoo.com">Email</a>
+        <span class="contact-sep">|</span> <a href="https://www.linkedin.com/in/aaron-r-14764031" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="contact-sep">|</span> <a href="https://credits.muso.ai/profile/a2cba050-1c79-422a-8b12-329ef6a3eeb0" target="_blank" rel="noopener">Audio Credits</a>
+      </div>
+    </div>
+
+    <div class="section-header">Summary</div>
+    <div class="summary">
+      <p>Apple Technical Expert and Audio QA Engineer with hands-on experience validating AirPods Max and Beats product lines across firmware milestones — executing 635 test cases, filing and triaging 102 defects, and building Python automation tooling that cut UART logging setup by ~90%. Backed by 20+ years of professional audio engineering with Grammy Award-winning productions, bringing rare depth in both objective audio measurement (APx500, EN50332, HAE) and real-world perceptual evaluation. Skilled in cross-functional collaboration with firmware and software teams, root cause analysis, and delivering quality signal in fast-moving embedded development cycles.</p>
+    </div>
+
+    <div class="section-header">Experience</div>
+
+    <div class="job">
+      <div class="company-name">Apple Inc., Torrance, CA</div>
+      <div class="role-line">Technical Expert | July 2026 – Present</div>
+      <ul class="bullets">
+        <li>Performed hardware repairs on iPhone and iOS devices — including component-level diagnostics and visual inspection — applying Genius Bar repair procedures to efficiently triage and resolve service concerns at high throughput.</li>
+        <li>Identified recurring hardware failure patterns and communicated systemic trends to team leadership for escalation; educated peers on advanced diagnostic techniques, raising team-wide repair capability and first-contact resolution rates.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="company-name">Apple Inc. (Beats SQA), Culver City, CA</div>
+      <div class="role-line">Audio QA Engineer (Career Experience) | January 2026 – June 2026</div>
+      <ul class="bullets">
+        <li>Executed 635 test cases across 85 cycles on iOS, macOS, watchOS, Android, and Windows — validating Bluetooth audio protocols (A2DP, HFP) alongside features including ANC, Spatial Audio, acoustic seal and earcup integrity, multi-device BT routing, and Smart Routing across 3 product lines including AirPods Max and Beats.</li>
+        <li>Authored SimLog, a Python 3 CLI tool reducing UART logging session setup from ~10 minutes to under 60 seconds (~90% reduction in setup time) — using serial auto-detection, osascript Terminal orchestration, recursive build discovery, and JSON config persistence.</li>
+        <li>Filed and triaged 102 defects via Radar (Crash/Hang, Serious Bug, UI/Usability, Performance); sustained active diagnosis threads with firmware and software engineers across 13+ specialists, delivering build-specific regression data and log analysis to drive resolution across multiple firmware iterations.</li>
+        <li>Conducted APx analyzer measurements for EN50332-1/2 loudness compliance and FFT-based spectrum analysis; validated Headphone Audio Exposure (HAE) and ANC field study parameters through the full defect lifecycle maintaining SOPs and test suites across alpha, beta, and release candidate milestones.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="company-name">Apple Inc., Torrance, CA</div>
+      <div class="role-line">Technical Specialist | August 2024 – July 2026</div>
+      <ul class="bullets">
+        <li>Resolved 12–25 hardware and software issues per shift with high customer satisfaction — applying cross-platform root cause analysis for Apple hardware and software products including audio devices, Mac, iPhone, and iPad.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="company-name">Audio Engineer / Producer, Los Angeles, CA</div>
+      <div class="role-line">Chief Engineer / Freelance | 2004 – Present</div>
+      <ul class="bullets">
+        <li>Engineered 25+ platinum and gold records including Grammy Award-winning productions for global clientele (hundreds of millions of listeners); directed studio operations and technical infrastructure across Pro Tools, Logic, and Ableton workflows.</li>
+      </ul>
+    </div>
+
+    <div class="section-header">Skills</div>
+    <ul class="skills-list">
+      <li><span class="skill-cat">Audio Engineering &amp; Analysis</span><span class="skill-items">Audio DSP, Audio Precision APx500, EN50332 Loudness Compliance, FFT Spectrum Analysis, Headphone Audio Exposure (HAE), ANC Validation, Spatial Audio, Subjective &amp; Objective Audio Testing, Signal Flow, Mixing/Mastering, AV Integration.</span></li>
+      <li><span class="skill-cat">Quality Assurance &amp; Testing</span><span class="skill-items">Firmware QA, Bluetooth Protocol Testing (A2DP, HFP), Functional/Performance/Manual Testing, Test Plan Development &amp; Execution, Bug Tracking &amp; Triage (Radar), Root Cause Analysis, SDLC, SQA Methodologies.</span></li>
+      <li><span class="skill-cat">Programming &amp; Scripting</span><span class="skill-items">Python 3 (CLI Automation, UART Interfacing, Toolkit Development), macOS Shell/Terminal Scripting, API Testing, LLM-Powered Scripting.</span></li>
+      <li><span class="skill-cat">Embedded Systems &amp; Connectivity</span><span class="skill-items">Firmware Flashing, iOS/macOS Root/Mobile Environments, SSH, Low-Level OS Debugging, Packet Logging (OTA), Bluetooth Protocols (A2DP, HFP, AVRCP, BTLE).</span></li>
+      <li><span class="skill-cat">Tools &amp; Platforms</span><span class="skill-items">Pro Tools, Logic Pro, Ableton Live, iZotope RX Suite, Waves, FabFilter, UAD/Apollo, SSL consoles, API consoles, Neve preamps/EQs, Dangerous Music summing, Avid MTRX/HD interfaces, Radar, Confluence, APx500, RF Shielded Enclosure (BT/wireless isolation), Head Acoustics Turntable (HAT), MS Office Suite.</span></li>
+      <li><span class="skill-cat">Professional Skills</span><span class="skill-items">Cross-functional Collaboration, Technical Documentation (SOPs), Project Management, Troubleshooting, Analytical Thinking, Attention to Detail, Bilingual (English/Spanish).</span></li>
+    </ul>
+
+    <div class="section-header">Education | Professional Affiliations</div>
+    <ul class="edu-list">
+      <li>Bachelor of Science, Earth Science (Music Minor) | Frostburg State University, Frostburg, MD</li>
+      <li>Audio Engineering &amp; Production Professional Certificate | CRAS, Tempe, AZ</li>
+      <li>Member, Audio Engineering Society (AES) | Member, ASCAP (American Society of Composers, Authors and Publishers)</li>
+    </ul>
+  </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  var tabs   = document.querySelectorAll('.site-tab');
+  var panels = document.querySelectorAll('.tab-panel');
+
+  function activate(tabId) {
+    tabs.forEach(function(t) {
+      t.classList.toggle('active', t.getAttribute('data-tab') === tabId);
+    });
+    panels.forEach(function(p) {
+      p.classList.toggle('active', p.id === 'panel-' + tabId);
+    });
+    // Match body bg to active tab so no dark framing shows around white CV
+    document.body.style.background = tabId === 'cv' ? '#ffffff' : '';
+    window.scrollTo(0, 0);
+  }
+
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      activate(tab.getAttribute('data-tab'));
+    });
+  });
+
+  // Intercept anchor clicks — smooth scroll with correct offset
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var targetId = a.getAttribute('href').slice(1);
+    var el = document.getElementById(targetId);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  var hash = window.location.hash.replace('#','');
+  if (hash && document.getElementById('panel-' + hash)) activate(hash);
+})();
+</script>
+</body>
+</html>
